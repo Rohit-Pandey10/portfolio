@@ -3,7 +3,7 @@
  *
  * Displays:
  *   - BrandLoom AI Brand Strategy & Marketing Platform (Live full-stack app + Landing page preview)
- *   - JakeResume ATS LaTeX Resume Platform (Live full-stack app + Landing page preview)
+ *   - JakeResume LaTeX Resume Platform (Live full-stack app + Landing page preview)
  */
 
 import { PROJECTS } from '../data/constants';
@@ -61,11 +61,11 @@ function LatexResumeMockup({ liveUrl }) {
         </div>
       </div>
 
-      {/* Real-time budget & ATS metrics bar */}
+      {/* Real-time budget metrics bar */}
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
+          gridTemplateColumns: 'repeat(2, 1fr)',
           borderBottom: '1px solid var(--color-border)',
           backgroundColor: 'rgba(255, 255, 255, 0.02)',
           padding: '0.55rem 0.75rem',
@@ -76,10 +76,6 @@ function LatexResumeMockup({ liveUrl }) {
         <div>
           <span style={{ color: 'var(--color-muted)' }}>Ceiling: </span>
           <span style={{ color: 'var(--color-mint)', fontWeight: 600 }}>42/48 lines</span>
-        </div>
-        <div>
-          <span style={{ color: 'var(--color-muted)' }}>ATS Score: </span>
-          <span style={{ color: 'var(--color-lavender)', fontWeight: 600 }}>100%</span>
         </div>
         <div>
           <span style={{ color: 'var(--color-muted)' }}>Engine: </span>
@@ -371,6 +367,20 @@ function ProjectCard({ project, index }) {
           <p className="font-body" style={{ fontSize: '0.95rem', color: 'var(--color-secondary)', lineHeight: 1.75 }}>
             {project.description}
           </p>
+
+          {project.credit && (
+            <p
+              className="font-ui"
+              style={{
+                fontSize: '0.78rem',
+                color: 'var(--color-muted)',
+                lineHeight: 1.5,
+                marginTop: '-0.35rem',
+              }}
+            >
+              {project.credit}
+            </p>
+          )}
 
           {/* Highlights */}
           <ul role="list" style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>

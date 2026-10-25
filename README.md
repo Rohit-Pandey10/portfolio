@@ -12,7 +12,7 @@ A personal portfolio website for Rohit Pandey, a second-year B.Tech Computer Eng
 portfolio2_agy/
   client/          React app (Vite + Tailwind CSS)
   server/          Express MVC backend
-  AGENTS.md        Stack anchor for AI-assisted sessions
+  agents.md        Stack anchor for AI-assisted sessions
   .env.example     Required environment variables
   README.md        This file
 ```
@@ -44,7 +44,7 @@ cp .env.example .env
 ### 3. Run in development
 
 ```bash
-# Terminal 1 — server (port 5000)
+# Terminal 1 — server (port 5001)
 cd server && npm run dev
 
 # Terminal 2 — client (port 5173)
@@ -54,8 +54,8 @@ cd client && npm run dev
 ### 4. Smoke test (server)
 
 ```bash
-curl http://localhost:5000/api/health
-curl http://localhost:5000/api/codolio-stats
+curl http://localhost:5001/api/health
+curl http://localhost:5001/api/cp-stats
 ```
 
 ### 5. Production build (client)
@@ -73,7 +73,7 @@ See `.env.example` for all required variables.
 | Variable | Description | Default |
 |---|---|---|
 | `MONGO_URI` | MongoDB connection string | `mongodb://localhost:27017/portfolio` |
-| `PORT` | Express server port | `5000` |
+| `PORT` | Express server port | `5001` |
 | `CACHE_TTL_MINUTES` | How long CP stats cache is valid | `15` |
 | `CLIENT_URL` | Allowed CORS origin | `http://localhost:5173` |
 
@@ -81,35 +81,39 @@ See `.env.example` for all required variables.
 
 ## CP Stats — Fetch Strategy
 
-The `/api/codolio-stats` endpoint uses a 4-tier fallback chain:
+The `/api/cp-stats` endpoint uses a 4-tier fallback chain:
 
-1. **Tier 1 — Codolio scrape** (`services/codolioScraper.js`)
-2. **Tier 2 — Individual platform APIs** (`codeforcesService.js` + `leetcodeService.js`)
-3. **Tier 3 — Cached MongoDB document** (last successful fetch)
+1. **Tier 1 — MongoDB Cache** (fresh if < 15 min)
+2. **Tier 2 — Individual platform APIs & scrapers** (`codeforcesService.js`, `leetcodeService.js`, `codechefService.js`, `atcoderService.js`)
+3. **Tier 3 — Stale cached MongoDB document**
 4. **Tier 4 — Hardcoded fallback constants**
 
 `cpAggregator.js` orchestrates this chain. The controller calls only the aggregator.
 
-**Problems Solved = LeetCode solved + Codeforces solved only** (CodeChef excluded from this total).
+**Total Problems Solved = LeetCode solved + Codeforces solved + CodeChef solved**.
 
 ---
 
 ## Sections
 
-- **Hero** — Poster-style name treatment, stat cards (dynamic CP data)
+- **Hero** — Poster-style name treatment, primary Resume action button, stat cards (dynamic CP data)
 - **About** — Personal summary
-- **Skills** — Grouped by category with honest proficiency labels
+- **Skills** — Grouped by category with honest proficiency labels:
+  - **Languages**: C++ (Comfortable), C (Comfortable), JavaScript (Comfortable), Java (Learning), SQL (Comfortable)
+  - **Frontend**: HTML5 (Comfortable), CSS3 (Comfortable), Tailwind CSS (Comfortable), React.js (Comfortable), Next.js (Learning)
+  - **Backend & DB**: Node.js (Comfortable), Express.js (Comfortable), MongoDB (Comfortable)
+  - **Tools & Concepts**: Git & GitHub (Comfortable), REST APIs (Comfortable), Postman (Comfortable), LaTeX (Exploring), LLM APIs / prompt engineering (Learning)
 - **Competitive Programming** — Live stats dashboard with heatmap
 - **Projects** — Featured case-study cards with responsive dual-pane layout, interactive browser & terminal mockups, and live deployment links:
   - **BrandLoom — AI Brand Strategy & Marketing Platform**: Adaptive Socratic dialogue engine, dual-LLM pipeline (Groq + Gemini failover), and design token synthesizer with live viewport preview ([brand-loom.vercel.app](https://brand-loom.vercel.app/)).
-  - **JakeResume — ATS LaTeX Resume Platform**: Full-stack resume builder with client-side reactive LaTeX generation, ATS scoring, and 3-tier compilation engine ([jake-resume-builder10.vercel.app](https://jake-resume-builder10.vercel.app/)).
+  - **JakeResume — LaTeX Resume Platform**: Full-stack resume builder with client-side reactive LaTeX generation, live page-budget warnings, and 3-tier compilation engine ([jake-resume-builder10.vercel.app](https://jake-resume-builder10.vercel.app/)).
   - **MERN Authentication System**: Backend MVC authentication system with JWT and bcrypt password hashing.
-- **Education** — D. J. Sanghvi College, B.Tech CE 2025–2029
-- **Contact** — Email, GitHub, LinkedIn
+- **Education** — D. J. Sanghvi College of Engineering, B.Tech CE 2025–2029 (CGPA 9.45)
+- **Contact** — Email ([rohitpdev10@gmail.com](mailto:rohitpdev10@gmail.com)), GitHub, LinkedIn ([linkedin.com/in/rohit-pandey-dev](https://www.linkedin.com/in/rohit-pandey-dev/))
 
 ---
 
-## Tech Versions (pinned — see AGENTS.md)
+## Tech Versions (pinned — see agents.md)
 
 | Package | Version |
 |---|---|

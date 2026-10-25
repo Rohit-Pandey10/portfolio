@@ -1,4 +1,4 @@
-# AGENTS.md — System Specification & Architectural Blueprint: Rohit Pandey Portfolio
+# agents.md — System Specification & Architectural Blueprint: Rohit Pandey Portfolio
 
 > **Single Source of Truth** for autonomous AI coding agents, Pair Programmers, and engineers onboarding onto the `portfolio2_agy` codebase.
 > This document specifies system architecture, runtime data pipelines, design system tokens, data contracts, and verification protocols. Adhere strictly to these guidelines to preserve architectural integrity.
@@ -38,7 +38,7 @@ portfolio2_agy/
 │
 ├── vercel.json                 # Monorepo unified serverless & SPA routing rules
 ├── package.json                # Root orchestration scripts (install, build)
-└── AGENTS.md                   # This document
+└── agents.md                   # This document
 ```
 
 ### 1.3 Technology Stack
@@ -219,9 +219,13 @@ const CpStatsSchema = new mongoose.Schema({
 All immutable portfolio data lives in `client/src/data/constants.js`:
 - **`PROJECTS` Array:** Master array of portfolio works.
   - Project 1: **BrandLoom — AI Brand Strategy & Marketing Platform** (Featured hackathon project, adaptive Socratic brand architect and design token synthesizer, dual-LLM pipeline Groq Llama 3.3 70B & Gemini fallback, MongoDB Atlas with local-JSON fallback, live viewport screenshot mockup at `https://brand-loom.vercel.app/`).
-  - Project 2: **JakeResume — ATS LaTeX Resume Platform** (Featured full-stack developer tooling platform, client-side reactive LaTeX generator, 3-tier compiler architecture, ATS score metrics, live viewport screenshot mockup at `https://jake-resume-builder10.vercel.app/`).
+  - Project 2: **JakeResume — LaTeX Resume Platform** (Featured full-stack developer tooling platform, client-side reactive LaTeX generator, 3-tier compiler architecture, live page-budget indicators, live viewport screenshot mockup at `https://jake-resume-builder10.vercel.app/`).
   - Project 3: **MERN Authentication System** (Backend MVC security architecture with JWT, bcrypt, and Postman terminal mockup).
-- **`SKILLS` Array:** Grouped by category (`Languages`, `Frontend`, `Backend & DB`, `Tools & Concepts`). Each item has `{ name, level }` where `level` maps to `'Comfortable'` (Mint), `'Learning'` (Lavender), or `'Exploring'` (Blush).
+- **`SKILLS` Array:** Grouped by category (`Languages`, `Frontend`, `Backend & DB`, `Tools & Concepts`). Each item has `{ name, level }` where `level` maps to `'Comfortable'` (Mint), `'Learning'` (Lavender), or `'Exploring'` (Blush):
+  - **Languages**: C++ (Comfortable), C (Comfortable), JavaScript (Comfortable), Java (Learning), SQL (Comfortable)
+  - **Frontend**: HTML5 (Comfortable), CSS3 (Comfortable), Tailwind CSS (Comfortable), React.js (Comfortable), Next.js (Learning)
+  - **Backend & DB**: Node.js (Comfortable), Express.js (Comfortable), MongoDB (Comfortable)
+  - **Tools & Concepts**: Git & GitHub (Comfortable), REST APIs (Comfortable), Postman (Comfortable), LaTeX (Exploring), LLM APIs / prompt engineering (Learning)
 - **`CP_PROFILE_BUTTONS`:** Outbound links to external profiles (`LeetCode`, `CodeChef`, `Codeforces`, `Codolio`). *(AtCoder is omitted).*
 - **`CP_FALLBACK`:** Client-side fail-safe values used if the backend is unreachable.
 
@@ -231,7 +235,7 @@ All immutable portfolio data lives in `client/src/data/constants.js`:
   - Renders category pill, title, tech tags, narrative paragraph, discrete accomplishment bullets (`→`), and CTA action buttons (`Live App ↗` and `GitHub Repo ↗`).
   - **Dynamic Mockup Frames:**
     - For projects with `image` (e.g. `brandloom`, `jakeresume`): Renders `ProjectImageMockup` with a high-resolution live application landing page preview, macOS browser title bar with SSL domain pill (`🔒 brand-loom.vercel.app` / `🔒 jake-resume-builder10.vercel.app`), and hover micro-interaction.
-    - Fallback for code-based mockups: Renders `LatexResumeMockup` showing real-time line ceiling (`42/48 lines`), ATS Score gauge (`100%`), syntax-highlighted LaTeX AST, and compilation status.
+    - Fallback for code-based mockups: Renders `LatexResumeMockup` showing real-time line ceiling (`42/48 lines`), pdflatex engine indicator, syntax-highlighted LaTeX AST, and compilation status.
     - For `mern-auth`: Renders `TerminalMockup` showing curl commands and JSON API response payloads.
 - **`CompetitiveProgramming.jsx`:**
   - Platform rating cards (Codeforces rating & rank title, LeetCode rating & contest name, CodeChef stars & division rating).
@@ -341,14 +345,16 @@ Any coding agent working on this codebase **must strictly observe the following 
    - Degree: B.Tech in Computer Engineering (2025–2029)
    - Institution: Dwarkadas J. Sanghvi College of Engineering, Mumbai
    - CGPA: 9.45
-   - Contact Email: `rohitpdev@gmail.com`
+   - Contact Email: `rohitpdev10@gmail.com`
+   - LinkedIn: `https://www.linkedin.com/in/rohit-pandey-dev/`
    - **Do NOT publish Rohit's phone number** on the website under any circumstance.
 2. **Resume Asset:**
    - Rohit's official resume is hosted at `/resume.pdf` (`client/public/resume.pdf`) and linked via the Hero section action button (`#hero-resume-btn`).
 3. **Project Authenticity:**
    - Only real projects created by Rohit may be listed. Never invent hypothetical projects, corporate case studies, or mock clients. Current authentic projects:
-     1. **JakeResume — ATS LaTeX Resume Platform**
-     2. **MERN Authentication System**
+     1. **BrandLoom — AI Brand Strategy & Marketing Platform**
+     2. **JakeResume — LaTeX Resume Platform**
+     3. **MERN Authentication System**
 4. **Competitive Programming Constraints:**
    - **Codeforces handle is `Rohit.Pandey`** (do not use `Rohit_Pandey10`).
    - **AtCoder rule:** AtCoder rated contests count toward `contestsAttended`, but **never render an AtCoder rating card or button in the UI**.
@@ -390,7 +396,7 @@ Any coding agent working on this codebase **must strictly observe the following 
 Before pushing changes or opening a pull request, execute the following commands in sequence:
 
 ```bash
-# 1. Verify Client TypeScript & Vite Production Bundle
+# 1. Verify Client & Vite Production Bundle
 cd client && npm run build
 # Must exit with code 0 and zero bundle/syntax errors.
 

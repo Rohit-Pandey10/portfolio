@@ -17,7 +17,7 @@ export const NAV_LINKS = [
 // ── Personal links ────────────────────────────────────────────────────────
 export const LINKS = {
   github:   'https://github.com/Rohit-Pandey10',
-  linkedin: 'https://www.linkedin.com/in/rohit-pandey-964b1036a/',
+  linkedin: 'https://www.linkedin.com/in/rohit-pandey-dev/',
   codolio:  'https://codolio.com/profile/Rohit_Pandey10',
   leetcode: 'https://leetcode.com/u/Rohit_Pandey10/',
   codechef: 'https://www.codechef.com/users/rohit_pandey10',

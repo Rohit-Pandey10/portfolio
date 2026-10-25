@@ -23,7 +23,7 @@ const CONTACT_LINKS = [
   {
     id: 'contact-linkedin',
     label: 'LinkedIn',
-    display: 'rohit-pandey-964b1036a',
+    display: 'rohit-pandey-dev',
     href: LINKS.linkedin,
     accent: 'var(--color-blush)',
   },
@@ -60,8 +60,7 @@ export default function Contact() {
             animationDelay: '0.1s',
           }}
         >
-          I'm open to connecting with other developers, discussing projects, and
-          exploring learning or internship opportunities.
+          Open to software and web development internships for summer 2027 (remote or Mumbai). Email is the fastest way to reach me.
         </p>
 
         <div

@@ -4,8 +4,8 @@
 
 Website: https://rohit-pandey10.vercel.app/
 GitHub: https://github.com/Rohit-Pandey10
-LinkedIn: https://www.linkedin.com/in/rohit-pandey-964b1036a/
-Email: rohitpdev@gmail.com
+LinkedIn: https://www.linkedin.com/in/rohit-pandey-dev/
+Email: rohitpdev10@gmail.com
 
 This file is a concise, machine-readable overview of Rohit's portfolio. It includes the technical context an agent needs to understand the projects and the direct resources to consult for deeper details.
 

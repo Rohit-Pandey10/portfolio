@@ -4,14 +4,13 @@
  * Scope: ONLY used by Hero.jsx. Do not import elsewhere without reviewing the
  * layout implications — these cards are sized/spaced for the Hero side column.
  *
- * Three cards:
- *   1. Terminal mockup — generic dev-flavoured output, not a personal claim
- *   2. Tech stack chips — pulled from the SKILLS data source (read-only)
+ * Two cards:
+ *   1. Tech stack chips — pulled from the SKILLS data source (read-only)
  *      NOTE: The chip list below is a manually curated subset (Node.js, Express.js,
  *      React.js, MongoDB, Tailwind CSS) sourced from the SKILLS constant in
  *      constants.js. It's intentionally small for the Hero card and is not a
  *      second full copy of the Skills section data.
- *   3. CP teaser — reads from the shared useCpStats context (same instance already
+ *   2. CP teaser — reads from the shared useCpStats context (same instance already
  *      powering Hero stat cards + the CP section). No second fetch.
  */
 
@@ -56,35 +55,7 @@ const LABEL_STYLE = {
   marginBottom: '0.85rem',
 };
 
-// ── Card 1: Terminal mockup ───────────────────────────────────────────────────
-function TerminalCard() {
-  return (
-    <div style={CARD_STYLE} aria-hidden="true">
-      {/* Traffic-light dots — same style as Projects terminal mockup */}
-      <div style={{ display: 'flex', gap: '5px', marginBottom: '0.85rem' }}>
-        <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#FF5F57', display: 'inline-block' }} />
-        <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#FEBC2E', display: 'inline-block' }} />
-        <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#28C840', display: 'inline-block' }} />
-      </div>
-
-      <div style={{ lineHeight: 1.75, color: 'var(--color-muted)' }}>
-        <p>
-          <span style={{ color: 'var(--color-mint)', opacity: 0.7 }}>$</span>
-          {' '}npm run dev
-        </p>
-        <p style={{ color: 'var(--color-lavender)', opacity: 0.85 }}>
-          ➜{'  '}Local:{'  '}
-          <span style={{ color: 'var(--color-secondary)' }}>http://localhost:5175</span>
-        </p>
-        <p style={{ color: 'var(--color-mint)' }}>
-          ✓ ready in 340ms
-        </p>
-      </div>
-    </div>
-  );
-}
-
-// ── Card 2: Tech stack chips ──────────────────────────────────────────────────
+// ── Card 1: Tech stack chips ──────────────────────────────────────────────────
 function StackCard() {
   return (
     <div style={{ ...CARD_STYLE, fontFamily: 'var(--font-ui)' }}>
@@ -113,7 +84,7 @@ function StackCard() {
   );
 }
 
-// ── Card 3: Live CP teaser ────────────────────────────────────────────────────
+// ── Card 2: Live CP teaser ────────────────────────────────────────────────────
 // Reads from the SAME useCpStats context instance already used by Hero stat cards
 // and the CP section. No second fetch is triggered here.
 function CpTeaserCard() {
@@ -182,12 +153,11 @@ export default function HeroDevGrid() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '0.75rem',
+        gap: '0.85rem',
         width: '100%',
         maxWidth: '380px',
       }}
     >
-      <TerminalCard />
       <StackCard />
       <CpTeaserCard />
     </div>

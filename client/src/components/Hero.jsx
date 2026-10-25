@@ -12,12 +12,10 @@
  * context instance; no second fetch occurs.
  */
 
-import { useState } from 'react';
 import { useCpStats, formatSolved } from '../context/CpStatsContext';
 import SkeletonCard   from './SkeletonCard';
 import { LINKS, CP_FALLBACK } from '../data/constants';
 import HeroDevGrid    from './HeroDevGrid';
-import { downloadDynamicResume } from '../utils/generateResume';
 
 function StatCard({ label, value, accent, loading }) {
   if (loading) return <SkeletonCard />;
@@ -49,22 +47,11 @@ function StatCard({ label, value, accent, loading }) {
 
 export default function Hero() {
   const { data, loading, error } = useCpStats();
-  const [generatingResume, setGeneratingResume] = useState(false);
 
   // formatSolved appends '+' for cache/fallback data to signal approximation;
   // shows bare number for live platform-apis data; '\u2014' if absent.
   const problemsSolved   = loading ? null : formatSolved(data);
   const contestsAttended = data?.contestsAttended ?? CP_FALLBACK.contestsAttended;
-
-  const handleResumeDownload = async () => {
-    setGeneratingResume(true);
-    try {
-      console.info('[Resume] Download requested with active CP stats:', JSON.stringify(data ?? CP_FALLBACK));
-      await downloadDynamicResume(data ?? CP_FALLBACK);
-    } finally {
-      setGeneratingResume(false);
-    }
-  };
 
   return (
     <section
@@ -154,7 +141,7 @@ export default function Hero() {
             animationDelay: '0.15s',
           }}
         >
-          MERN Stack Developer · Learning Next.js
+          Full-stack developer · React, Node.js, MongoDB, SQL
         </p>
 
         {/* Subtext line beneath tagline */}
@@ -168,7 +155,7 @@ export default function Hero() {
             animationDelay: '0.18s',
           }}
         >
-          Actively sharpening DSA through competitive programming
+          Second-year Computer Engineering student at D. J. Sanghvi College of Engineering (CGPA 9.45).
         </p>
 
         {/* Description */}
@@ -183,8 +170,7 @@ export default function Hero() {
             animationDelay: '0.2s',
           }}
         >
-          I'm a second-year Computer Engineering student at D. J. Sanghvi College of Engineering,
-          interested in web development, backend systems, and problem solving.
+          I build full-stack web apps with React, Node and LLM APIs, including an AI brand-strategy tool shipped at a 24-hour hackathon and a LaTeX resume builder. Currently looking for a software/web development internship for summer 2027.
         </p>
 
         {/* Buttons */}
@@ -198,25 +184,42 @@ export default function Hero() {
             animationDelay: '0.25s',
           }}
         >
-          <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="btn btn-primary" id="hero-github-btn">
+          <a
+            href={LINKS.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+            id="hero-resume-btn"
+          >
+            Resume ↗
+          </a>
+          <a
+            href={LINKS.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+            id="hero-github-btn"
+          >
             GitHub ↗
           </a>
-          <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" id="hero-linkedin-btn">
+          <a
+            href={LINKS.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+            id="hero-linkedin-btn"
+          >
             LinkedIn
           </a>
-          <a href={LINKS.codolio} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" id="hero-codolio-btn">
+          <a
+            href={LINKS.codolio}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+            id="hero-codolio-btn"
+          >
             Coding Profiles
           </a>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            id="hero-resume-btn"
-            onClick={handleResumeDownload}
-            disabled={generatingResume}
-            aria-busy={generatingResume}
-          >
-            {generatingResume ? 'Compiling PDF...' : 'Resume ↗'}
-          </button>
         </div>
 
         {/* Stat cards */}

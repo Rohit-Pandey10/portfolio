@@ -18,12 +18,12 @@ function LevelBadge({ level }) {
     <span
       title={level}
       style={{
-        width: '8px',
-        height: '8px',
+        width: '9px',
+        height: '9px',
         borderRadius: '50%',
         backgroundColor: colors.text,
         display: 'inline-block',
-        opacity: 0.8,
+        boxShadow: `0 0 6px ${colors.border}`,
       }}
     />
   );
@@ -50,15 +50,12 @@ function SkillGroup({ category, items, index }) {
       </h3>
       <ul
         role="list"
-        className="skills-list custom-scrollbar"
+        className="skills-list"
         style={{ 
           listStyle: 'none', 
           display: 'flex', 
           flexDirection: 'column', 
           gap: '0.75rem',
-          maxHeight: '180px',
-          overflowY: 'auto',
-          paddingRight: '0.25rem'
         }}
       >
         {items.map((skill) => (
@@ -139,15 +136,34 @@ export default function Skills() {
           className="reveal font-ui"
           style={{
             display: 'flex',
-            gap: '1rem',
+            gap: '1.5rem',
             flexWrap: 'wrap',
             marginBottom: '2.5rem',
             animationDelay: '0.1s',
           }}
         >
           {Object.entries(LEVEL_COLORS).map(([label, colors]) => (
-            <span key={label} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', color: 'var(--color-muted)' }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: colors.text, display: 'inline-block', opacity: 0.8 }} />
+            <span
+              key={label}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.55rem',
+                fontSize: '0.88rem',
+                fontWeight: 500,
+                color: 'var(--color-secondary)',
+              }}
+            >
+              <span
+                style={{
+                  width: '10px',
+                  height: '10px',
+                  borderRadius: '50%',
+                  backgroundColor: colors.text,
+                  display: 'inline-block',
+                  boxShadow: `0 0 8px ${colors.border}`,
+                }}
+              />
               {label}
             </span>
           ))}

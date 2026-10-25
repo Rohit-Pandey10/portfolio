@@ -62,20 +62,21 @@ export const SKILLS = [
   {
     category: 'Languages',
     items: [
-      { name: 'C',          level: 'Comfortable' },
       { name: 'C++',        level: 'Comfortable' },
+      { name: 'C',          level: 'Comfortable' },
       { name: 'JavaScript', level: 'Comfortable' },
-      { name: 'Java',       level: 'Comfortable' },
+      { name: 'Java',       level: 'Learning'    },
+      { name: 'SQL',        level: 'Comfortable' },
     ],
   },
   {
     category: 'Frontend',
     items: [
-      { name: 'HTML5',       level: 'Comfortable' },
-      { name: 'CSS3',        level: 'Comfortable' },
+      { name: 'HTML5',        level: 'Comfortable' },
+      { name: 'CSS3',         level: 'Comfortable' },
       { name: 'Tailwind CSS', level: 'Comfortable' },
-      { name: 'React.js',    level: 'Comfortable' },
-      { name: 'Next.js',     level: 'Learning'    },
+      { name: 'React.js',     level: 'Comfortable' },
+      { name: 'Next.js',      level: 'Learning'    },
     ],
   },
   {
@@ -89,16 +90,11 @@ export const SKILLS = [
   {
     category: 'Tools & Concepts',
     items: [
-      { name: 'Git',     level: 'Comfortable' },
-      { name: 'GitHub',  level: 'Comfortable' },
-      { name: 'Postman', level: 'Comfortable' },
-      { name: 'VS Code', level: 'Comfortable' },
-      { name: 'LaTeX',   level: 'Exploring'   },
-      { name: 'REST APIs',         level: 'Comfortable' },
-      { name: 'MVC Architecture',  level: 'Comfortable' },
-      { name: 'JWT Auth',          level: 'Comfortable' },
-      { name: 'CRUD Operations',   level: 'Comfortable' },
-      { name: 'Cookies/Sessions',  level: 'Learning'   },
+      { name: 'Git & GitHub',                  level: 'Comfortable' },
+      { name: 'REST APIs',                     level: 'Comfortable' },
+      { name: 'Postman',                       level: 'Comfortable' },
+      { name: 'LaTeX',                         level: 'Exploring'   },
+      { name: 'LLM APIs / prompt engineering', level: 'Learning'    },
     ],
   },
 ];

@@ -1,6 +1,8 @@
 # Rohit Pandey — Personal Portfolio
 
-A personal portfolio website for Rohit Pandey, a second-year B.Tech Computer Engineering student at D. J. Sanghvi College of Engineering, Mumbai.
+A personal portfolio website and live competitive programming telemetry hub for Rohit Pandey, a second-year B.Tech Computer Engineering student at D. J. Sanghvi College of Engineering, Mumbai.
+
+**Live:** [rohit-pandey10.vercel.app](https://rohit-pandey10.vercel.app)
 
 **Stack:** MongoDB · Express.js · React.js · Node.js (MERN) | Vite + Tailwind CSS (client) | MVC architecture (server)
 
@@ -9,10 +11,9 @@ A personal portfolio website for Rohit Pandey, a second-year B.Tech Computer Eng
 ## Project Structure
 
 ```
-portfolio2_agy/
+portfolio/
   client/          React app (Vite + Tailwind CSS)
   server/          Express MVC backend
-  agents.md        Stack anchor for AI-assisted sessions
   .env.example     Required environment variables
   README.md        This file
 ```
@@ -113,7 +114,7 @@ The `/api/cp-stats` endpoint uses a 4-tier fallback chain:
 
 ---
 
-## Tech Versions (pinned — see agents.md)
+## Tech Versions
 
 | Package | Version |
 |---|---|

@@ -56,10 +56,8 @@ This file is a concise, machine-readable overview of Rohit's portfolio. It inclu
 - [Official resume](https://rohit-pandey10.vercel.app/resume.pdf): Published one-page resume PDF.
 - [Resume template source](https://github.com/Rohit-Pandey10/portfolio/blob/main/client/src/templates/resumeLatexTemplate.js): Live LaTeX resume template used by the dynamic download flow.
 - [Portfolio README](https://raw.githubusercontent.com/Rohit-Pandey10/portfolio/main/README.md): Setup, project structure, and local development notes.
-- [Portfolio architecture guide](https://raw.githubusercontent.com/Rohit-Pandey10/portfolio/main/agents.md): Detailed system architecture, data contracts, design tokens, and verification protocol.
 
 ## Optional
 
 - [Portfolio repository](https://github.com/Rohit-Pandey10/portfolio): Full source tree and commit history for agents that need implementation-level context.
-- [Portfolio agents.md](https://github.com/Rohit-Pandey10/portfolio/blob/main/agents.md): Human- and agent-oriented architecture blueprint.
 - [Portfolio README](https://github.com/Rohit-Pandey10/portfolio/blob/main/README.md): Repository overview and setup documentation.

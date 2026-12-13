@@ -3,3 +3,16 @@ node_modules/
 dist/
 build/
 .DS_Store
+
+# Agent, process, and scratch files
+graphify-out/
+review-output/
+DEVSTATE*.md
+DEV_STATE*.md
+GEMINI*
+CLAUDE*
+AGENTS*
+agents.md
+.agent*
+bundle-stats.html
+artifacts/

@@ -158,7 +158,7 @@ export default function Hero() {
           Second-year Computer Engineering student at D. J. Sanghvi College of Engineering (CGPA 9.45).
         </p>
 
-        {/* Description */}
+        {/* Description — replaces redundant separate About section */}
         <p
           className="font-body reveal"
           style={{
@@ -170,7 +170,7 @@ export default function Hero() {
             animationDelay: '0.2s',
           }}
         >
-          I build full-stack web apps with React, Node and LLM APIs, including an AI brand-strategy tool shipped at a 24-hour hackathon and a LaTeX resume builder. Currently looking for a software/web development internship for summer 2027.
+          I build full-stack and local-first apps with React, Node.js, TypeScript, and LLM APIs, while sharpening problem-solving through competitive programming and DSA. Currently looking for a software/web development internship for summer 2027.
         </p>
 
         {/* Buttons */}

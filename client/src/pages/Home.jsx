@@ -8,7 +8,6 @@ import { useEffect }             from 'react';
 import { useScrollReveal }        from '../hooks/useScrollReveal';
 import Navbar                     from '../components/Navbar';
 import Hero                       from '../components/Hero';
-import About                      from '../components/About';
 import Skills                     from '../components/Skills';
 import CompetitiveProgramming     from '../components/CompetitiveProgramming';
 import Projects                   from '../components/Projects';
@@ -24,7 +23,7 @@ export default function Home() {
 
   // Keep URL hash updated with section currently in view
   useEffect(() => {
-    const sections = ['hero', 'about', 'projects', 'cp', 'skills', 'education', 'contact']
+    const sections = ['hero', 'projects', 'cp', 'skills', 'education', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -72,7 +71,6 @@ export default function Home() {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <About />
         <Projects />
         <ErrorBoundary>
           <CompetitiveProgramming />

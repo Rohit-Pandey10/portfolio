@@ -12,7 +12,6 @@ import Skills                     from '../components/Skills';
 import CompetitiveProgramming     from '../components/CompetitiveProgramming';
 import Projects                   from '../components/Projects';
 import Education                  from '../components/Education';
-import Contact                    from '../components/Contact';
 import Footer                     from '../components/Footer';
 import ErrorBoundary              from '../components/ErrorBoundary';
 
@@ -23,7 +22,7 @@ export default function Home() {
 
   // Keep URL hash updated with section currently in view
   useEffect(() => {
-    const sections = ['hero', 'projects', 'cp', 'skills', 'education', 'contact']
+    const sections = ['hero', 'projects', 'cp', 'skills', 'education']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -77,7 +76,6 @@ export default function Home() {
         </ErrorBoundary>
         <Skills />
         <Education />
-        <Contact />
       </main>
       <Footer />
     </>

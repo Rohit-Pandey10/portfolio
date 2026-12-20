@@ -71,19 +71,22 @@ export default function Hero() {
       <style>{`
         .hero-inner {
           display: flex;
-          align-items: center;
+          align-items: flex-start;
           gap: 4rem;
         }
         .hero-left  { flex: 1 1 0; min-width: 0; }
         .hero-right {
           flex: 0 0 auto;
+          width: 100%;
+          max-width: 380px;
           display: flex;
           align-items: center;
           justify-content: flex-end;
+          padding-top: clamp(2rem, 11vh, 6rem);
         }
         @media (max-width: 900px) {
           .hero-inner  { flex-direction: column; align-items: flex-start; gap: 2.5rem; }
-          .hero-right  { justify-content: flex-start; width: 100%; max-width: 100%; }
+          .hero-right  { justify-content: flex-start; width: 100%; max-width: 100%; padding-top: 0; }
           .hero-right > * { max-width: 100% !important; }
         }
       `}</style>
@@ -173,7 +176,7 @@ export default function Hero() {
           I build full-stack and local-first apps with React, Node.js, TypeScript, and LLM APIs, while sharpening problem-solving through competitive programming and DSA. Currently looking for a software/web development internship for summer 2027.
         </p>
 
-        {/* Buttons */}
+        {/* Primary action */}
         <div
           className="reveal"
           style={{
@@ -192,33 +195,6 @@ export default function Hero() {
             id="hero-resume-btn"
           >
             Resume ↗
-          </a>
-          <a
-            href={LINKS.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary"
-            id="hero-github-btn"
-          >
-            GitHub ↗
-          </a>
-          <a
-            href={LINKS.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary"
-            id="hero-linkedin-btn"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={LINKS.codolio}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary"
-            id="hero-codolio-btn"
-          >
-            Coding Profiles
           </a>
         </div>
 

@@ -10,7 +10,6 @@ export const NAV_LINKS = [
   { label: 'Competitive Programming', href: '#cp' },
   { label: 'Skills',                 href: '#skills' },
   { label: 'Education',              href: '#education' },
-  { label: 'Contact',                href: '#contact' },
 ];
 
 // ── Personal links ────────────────────────────────────────────────────────

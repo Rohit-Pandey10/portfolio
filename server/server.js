@@ -48,6 +48,58 @@ app.use('/api/stats', statsRoutes);
 // In-memory L1 cache for warm instances (avoids even a MongoDB round-trip).
 let memoryResumeCache = null;
 
+// Compile LaTeX to PDF via latex.ytotech.com (fast POST API), with latexonline.cc as backup.
+async function compileLatexToPdf(tex) {
+  // Primary: latex.ytotech.com (typically ~2-4s)
+  try {
+    const ytoResponse = await axios.post(
+      'https://latex.ytotech.com/builds/sync',
+      {
+        compiler: 'pdflatex',
+        resources: [{ main: true, content: tex }],
+      },
+      {
+        headers: { 'Content-Type': 'application/json' },
+        responseType: 'arraybuffer',
+        timeout: 15000,
+        validateStatus: () => true,
+      }
+    );
+
+    const ytoType = ytoResponse.headers['content-type'] || '';
+    if (ytoResponse.status >= 200 && ytoResponse.status < 300 && ytoType.includes('application/pdf')) {
+      return { ok: true, pdf: Buffer.from(ytoResponse.data), compiler: 'ytotech' };
+    }
+
+    console.warn('[Resume] ytotech compiler rejected document:', {
+      status: ytoResponse.status,
+      contentType: ytoType,
+      diagnostic: Buffer.from(ytoResponse.data || '').toString('utf8').slice(0, 600),
+    });
+  } catch (ytoErr) {
+    console.warn('[Resume] ytotech compiler failed, trying latexonline.cc:', ytoErr.message);
+  }
+
+  // Backup: latexonline.cc
+  const backupResponse = await axios.get('https://latexonline.cc/compile', {
+    params: { text: tex },
+    responseType: 'arraybuffer',
+    timeout: 15000,
+    validateStatus: () => true,
+  });
+
+  const backupType = backupResponse.headers['content-type'] || '';
+  if (backupResponse.status >= 200 && backupResponse.status < 300 && backupType.includes('application/pdf')) {
+    return { ok: true, pdf: Buffer.from(backupResponse.data), compiler: 'latexonline' };
+  }
+
+  return {
+    ok: false,
+    status: backupResponse.status,
+    diagnostic: Buffer.from(backupResponse.data || '').toString('utf8').slice(0, 1000),
+  };
+}
+
 // LaTeX compiler proxy with 50-question milestone caching (memory + MongoDB).
 // Recompiles only when totalSolved crosses a multiple of 50 (e.g. 350 -> 400),
 // when projectsKey changes (project added/removed/renamed), or when no cache exists.
@@ -111,23 +163,11 @@ app.post('/api/compile-latex', async (req, res, next) => {
     return res.send(pdfBuffer);
   }
 
-  // 2. Cache miss — compile a fresh PDF via latexonline.cc
+  // 2. Cache miss — compile a fresh PDF
   try {
-    const compilerResponse = await axios.get('https://latexonline.cc/compile', {
-      params: { text: tex },
-      responseType: 'arraybuffer',
-      timeout: 30000,
-      validateStatus: () => true,
-    });
-
-    const contentType = compilerResponse.headers['content-type'] || '';
-    if (compilerResponse.status < 200 || compilerResponse.status >= 300 || !contentType.includes('application/pdf')) {
-      const diagnostic = Buffer.from(compilerResponse.data || '').toString('utf8').slice(0, 2000);
-      console.error('[Resume] Remote LaTeX compiler rejected the document:', {
-        status: compilerResponse.status,
-        contentType,
-        diagnostic,
-      });
+    const compiled = await compileLatexToPdf(tex);
+    if (!compiled.ok) {
+      console.error('[Resume] All LaTeX compilers failed:', compiled);
 
       // Serve stale cached PDF if available instead of failing
       if (cachedDoc?.pdf) {
@@ -144,10 +184,10 @@ app.post('/api/compile-latex', async (req, res, next) => {
         return res.send(staleBuffer);
       }
 
-      return res.status(502).json({ error: 'Remote LaTeX compilation failed.', detail: diagnostic });
+      return res.status(502).json({ error: 'Remote LaTeX compilation failed.', detail: compiled.diagnostic });
     }
 
-    const freshPdf = Buffer.from(compilerResponse.data);
+    const freshPdf = compiled.pdf;
     memoryResumeCache = { pdf: freshPdf, milestoneSolved, projectsKey };
 
     // 3. Persist the new milestone PDF in MongoDB (best-effort)

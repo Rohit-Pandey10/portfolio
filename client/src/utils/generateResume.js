@@ -1,6 +1,16 @@
 import { getResumeLatex } from '../templates/resumeLatexTemplate';
+import { PROJECTS } from '../data/constants';
 
 const FALLBACK_URL = `${import.meta.env.BASE_URL}resume.pdf`;
+
+// Changes whenever a project is added, removed, or renamed — triggers a fresh PDF compile.
+const PROJECTS_KEY = PROJECTS.map((p) => `${p.id}:${p.title}`).join('|');
+
+function extractTotalSolved(stats = {}) {
+  const raw = stats.totalSolved ?? stats.problemsSolved ?? stats.totalProblemsSolved ?? 0;
+  const n = Number(raw);
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+}
 
 function downloadBlob(blob) {
   const url = URL.createObjectURL(blob);
@@ -22,26 +32,31 @@ function downloadFallback() {
   link.remove();
 }
 
-/** Compile the live resume source through the same-origin LaTeX proxy. */
+/** Fetch the milestone-cached resume PDF, recompiling only on a new 10-question milestone or project change. */
 export async function downloadDynamicResume(stats = {}) {
   try {
+    const totalSolved = extractTotalSolved(stats);
+    const milestone = Math.floor(totalSolved / 10) * 10;
     const tex = getResumeLatex(stats);
-    console.info('[Resume] Sending live metrics to LaTeX compiler:', JSON.stringify({
-      totalSolved: stats.totalSolved ?? stats.problemsSolved ?? stats.totalProblemsSolved,
-      totalContests: stats.totalContests ?? stats.contests ?? stats.contestsAttended,
-      leetcodeRating: stats.leetcode?.rating ?? stats.leetcodeContestRating,
+    console.info('[Resume] Requesting milestone resume:', JSON.stringify({
+      totalSolved,
+      milestone,
+      projectsKey: PROJECTS_KEY,
     }));
 
     const response = await fetch('/api/compile-latex', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ tex }),
+      body: JSON.stringify({ tex, totalSolved, projectsKey: PROJECTS_KEY }),
     });
 
     const contentType = response.headers.get('content-type') || '';
-    console.info('[Resume] LaTeX compiler response:', JSON.stringify({
+    const cacheStatus = response.headers.get('x-resume-cache') || 'unknown';
+    console.info('[Resume] Response:', JSON.stringify({
       status: response.status,
       contentType,
+      cacheStatus,
+      milestone: response.headers.get('x-resume-milestone'),
       ok: response.ok,
     }));
 

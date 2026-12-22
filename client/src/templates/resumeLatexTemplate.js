@@ -10,21 +10,22 @@ function readMetric(stats, nestedKey, flatKeys, fallback) {
   return stats?.[nestedKey] ?? flatKeysArray.map((key) => stats?.[key]).find((value) => value != null) ?? fallback;
 }
 
-function formatApproximate(stats, fallback) {
-  const result = readMetric(stats, 'totalSolved', ['problemsSolved', 'totalProblemsSolved'], fallback);
-  if (stats?.source && stats.source !== 'platform-apis' && /^\d+$/.test(String(result))) {
-    return `${result}+`;
+function formatMilestoneSolved(stats, fallback) {
+  const raw = readMetric(stats, 'totalSolved', ['problemsSolved', 'totalProblemsSolved'], fallback);
+  const numeric = Number(raw);
+  if (Number.isFinite(numeric) && numeric >= 0) {
+    return `${Math.floor(numeric / 10) * 10}+`;
   }
-  return result;
+  return raw;
 }
 
-/** Build the complete resume source using live CP stats. */
+/** Build the complete resume source using milestone-bucketed live CP stats. */
 export function getResumeLatex(stats = {}) {
   const codeforces = stats.codeforces ?? stats;
   const codechef = stats.codechef ?? stats;
   const leetcode = stats.leetcode ?? stats;
   const values = {
-    totalSolved: escapeLatex(formatApproximate(stats, '350+')),
+    totalSolved: escapeLatex(formatMilestoneSolved(stats, '350+')),
     contestsCount: escapeLatex(readMetric(stats, 'totalContests', ['contests', 'contestsAttended'], '39')),
     codeforcesRating: escapeLatex(readMetric(codeforces, 'rating', 'codeforcesRating', '1109')),
     codeforcesMax: escapeLatex(readMetric(codeforces, 'maxRating', 'codeforcesMaxRating', '1199')),

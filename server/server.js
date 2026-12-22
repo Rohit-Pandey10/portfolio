@@ -16,6 +16,7 @@ const cors = require('cors');
 const axios = require('axios');
 const connectDB = require('./config/db');
 const statsRoutes = require('./routes/statsRoutes');
+const ResumeCache = require('./models/ResumeCache');
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -44,13 +45,52 @@ app.get('/api/health', (req, res) => {
 app.use('/api/cp-stats', statsRoutes);
 app.use('/api/stats', statsRoutes);
 
-// LaTeX compiler proxy used by the client's dynamic resume download.
+// LaTeX compiler proxy with milestone-based MongoDB caching.
+// Recompiles only when totalSolved crosses a multiple of 10 (e.g. 370 -> 380),
+// when projectsKey changes (project added/removed/renamed), or when no cache exists.
 app.post('/api/compile-latex', async (req, res, next) => {
   const tex = req.body?.tex;
   if (typeof tex !== 'string' || tex.length === 0 || tex.length > 100000) {
     return res.status(400).json({ error: 'A valid LaTeX document is required.' });
   }
 
+  const rawSolved = Number(req.body?.totalSolved);
+  const totalSolved = Number.isFinite(rawSolved) && rawSolved >= 0 ? Math.floor(rawSolved) : 0;
+  const milestoneSolved = Math.floor(totalSolved / 10) * 10;
+  const projectsKey = typeof req.body?.projectsKey === 'string' ? req.body.projectsKey.slice(0, 500) : 'default';
+  const forceRefresh = req.query.refresh === 'true';
+
+  // 1. Check MongoDB cache first (best-effort; never block if DB is down)
+  let cachedDoc = null;
+  try {
+    cachedDoc = await ResumeCache.findOne({ key: 'singleton' }).lean();
+  } catch (dbErr) {
+    console.warn('[Resume] Cache read failed:', dbErr.message);
+  }
+
+  const cacheHit =
+    !forceRefresh &&
+    cachedDoc?.pdf &&
+    cachedDoc.milestoneSolved === milestoneSolved &&
+    cachedDoc.projectsKey === projectsKey;
+
+  if (cacheHit) {
+    const pdfBuffer = Buffer.isBuffer(cachedDoc.pdf)
+      ? cachedDoc.pdf
+      : Buffer.from(cachedDoc.pdf.buffer || cachedDoc.pdf);
+
+    console.info(`[Resume] Serving cached PDF (milestone=${milestoneSolved}, projectsKey=${projectsKey})`);
+    res.set({
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': 'attachment; filename="Rohit_Pandey_Resume.pdf"',
+      'Cache-Control': 'no-store',
+      'X-Resume-Cache': 'HIT',
+      'X-Resume-Milestone': String(milestoneSolved),
+    });
+    return res.send(pdfBuffer);
+  }
+
+  // 2. Cache miss — compile a fresh PDF via latexonline.cc
   try {
     const compilerResponse = await axios.get('https://latexonline.cc/compile', {
       params: { text: tex },
@@ -67,16 +107,68 @@ app.post('/api/compile-latex', async (req, res, next) => {
         contentType,
         diagnostic,
       });
+
+      // Serve stale cached PDF if available instead of failing
+      if (cachedDoc?.pdf) {
+        const staleBuffer = Buffer.isBuffer(cachedDoc.pdf)
+          ? cachedDoc.pdf
+          : Buffer.from(cachedDoc.pdf.buffer || cachedDoc.pdf);
+        res.set({
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': 'attachment; filename="Rohit_Pandey_Resume.pdf"',
+          'Cache-Control': 'no-store',
+          'X-Resume-Cache': 'STALE',
+          'X-Resume-Milestone': String(cachedDoc.milestoneSolved),
+        });
+        return res.send(staleBuffer);
+      }
+
       return res.status(502).json({ error: 'Remote LaTeX compilation failed.', detail: diagnostic });
+    }
+
+    const freshPdf = Buffer.from(compilerResponse.data);
+
+    // 3. Persist the new milestone PDF in MongoDB (best-effort)
+    try {
+      await ResumeCache.findOneAndUpdate(
+        { key: 'singleton' },
+        {
+          key: 'singleton',
+          pdf: freshPdf,
+          milestoneSolved,
+          totalSolved,
+          projectsKey,
+          generatedAt: new Date(),
+        },
+        { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
+      );
+      console.info(`[Resume] Cached new PDF (milestone=${milestoneSolved}, projectsKey=${projectsKey})`);
+    } catch (dbErr) {
+      console.warn('[Resume] Cache write failed (PDF still returned):', dbErr.message);
     }
 
     res.set({
       'Content-Type': 'application/pdf',
       'Content-Disposition': 'attachment; filename="Rohit_Pandey_Resume.pdf"',
       'Cache-Control': 'no-store',
+      'X-Resume-Cache': 'MISS',
+      'X-Resume-Milestone': String(milestoneSolved),
     });
-    return res.send(Buffer.from(compilerResponse.data));
+    return res.send(freshPdf);
   } catch (error) {
+    if (cachedDoc?.pdf) {
+      const staleBuffer = Buffer.isBuffer(cachedDoc.pdf)
+        ? cachedDoc.pdf
+        : Buffer.from(cachedDoc.pdf.buffer || cachedDoc.pdf);
+      res.set({
+        'Content-Type': 'application/pdf',
+        'Content-Disposition': 'attachment; filename="Rohit_Pandey_Resume.pdf"',
+        'Cache-Control': 'no-store',
+        'X-Resume-Cache': 'STALE',
+        'X-Resume-Milestone': String(cachedDoc.milestoneSolved),
+      });
+      return res.send(staleBuffer);
+    }
     return next(error);
   }
 });

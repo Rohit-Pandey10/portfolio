@@ -4,7 +4,7 @@
  * Avoids recompiling via latexonline.cc on every click. A fresh PDF is only compiled
  * and stored when:
  *   1. No cached PDF exists yet, OR
- *   2. The solved count crosses a new multiple of 10 (e.g. 370 -> 380), OR
+ *   2. The solved count crosses a new multiple of 50 (e.g. 350 -> 400), OR
  *   3. The projectsKey signature changes (a project was added/removed/renamed).
  */
 

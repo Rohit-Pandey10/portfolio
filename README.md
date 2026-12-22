@@ -109,7 +109,7 @@ The `/api/cp-stats` endpoint uses a 4-tier fallback chain:
   - **BrandLoom — AI Brand Strategy & Marketing Platform**: Adaptive Socratic dialogue engine, dual-LLM pipeline (Groq + Gemini failover), and design token synthesizer with live viewport preview ([brand-loom.vercel.app](https://brand-loom.vercel.app/)).
   - **JakeResume — LaTeX Resume Platform**: Full-stack resume builder with client-side reactive LaTeX generation, live page-budget warnings, and 3-tier compilation engine ([jake-resume-builder10.vercel.app](https://jake-resume-builder10.vercel.app/)).
   - **MERN Authentication System**: Backend MVC authentication system with JWT and bcrypt password hashing.
-- **Education** — D. J. Sanghvi College of Engineering, B.Tech CE 2025–2029 (CGPA 9.45)
+- **Education** — D. J. Sanghvi College of Engineering, B.Tech CE 2025–2029 (CGPA 9.32)
 - **Contact** — Email ([rohitpdev10@gmail.com](mailto:rohitpdev10@gmail.com)), GitHub, LinkedIn ([linkedin.com/in/rohit-pandey-dev](https://www.linkedin.com/in/rohit-pandey-dev/))
 
 ---

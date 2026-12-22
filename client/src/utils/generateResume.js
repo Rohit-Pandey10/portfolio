@@ -3,8 +3,8 @@ import { PROJECTS } from '../data/constants';
 
 const FALLBACK_URL = `${import.meta.env.BASE_URL}resume.pdf`;
 
-// Changes whenever a project is added, removed, or renamed — triggers a fresh PDF compile.
-const PROJECTS_KEY = PROJECTS.map((p) => `${p.id}:${p.title}`).join('|');
+// Bump template version or edit PROJECTS to invalidate the cached PDF immediately.
+const PROJECTS_KEY = `v2|${PROJECTS.map((p) => `${p.id}:${p.title}`).join('|')}`;
 
 function extractTotalSolved(stats = {}) {
   const raw = stats.totalSolved ?? stats.problemsSolved ?? stats.totalProblemsSolved ?? 0;
@@ -32,11 +32,11 @@ function downloadFallback() {
   link.remove();
 }
 
-/** Fetch the milestone-cached resume PDF, recompiling only on a new 10-question milestone or project change. */
+/** Fetch the milestone-cached resume PDF, recompiling only on a new 50-question milestone or project change. */
 export async function downloadDynamicResume(stats = {}) {
   try {
     const totalSolved = extractTotalSolved(stats);
-    const milestone = Math.floor(totalSolved / 10) * 10;
+    const milestone = Math.floor(totalSolved / 50) * 50;
     const tex = getResumeLatex(stats);
     console.info('[Resume] Requesting milestone resume:', JSON.stringify({
       totalSolved,

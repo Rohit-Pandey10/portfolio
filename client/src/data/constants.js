@@ -68,21 +68,25 @@ export const SKILLS = [
     ],
   },
   {
-    category: 'Frontend',
+    category: 'Full Stack',
     items: [
       { name: 'HTML5',        level: 'Comfortable' },
       { name: 'CSS3',         level: 'Comfortable' },
       { name: 'Tailwind CSS', level: 'Comfortable' },
       { name: 'React.js',     level: 'Comfortable' },
       { name: 'Next.js',      level: 'Learning'    },
+      { name: 'Node.js',      level: 'Comfortable' },
+      { name: 'Express.js',   level: 'Comfortable' },
+      { name: 'MongoDB',      level: 'Comfortable' },
     ],
   },
   {
-    category: 'Backend & DB',
+    category: 'ML & Data Science',
     items: [
-      { name: 'Node.js',    level: 'Comfortable' },
-      { name: 'Express.js', level: 'Comfortable' },
-      { name: 'MongoDB',    level: 'Comfortable' },
+      { name: 'NumPy',      level: 'Learning' },
+      { name: 'Pandas',     level: 'Learning' },
+      { name: 'Matplotlib', level: 'Learning' },
+      { name: 'Seaborn',    level: 'Learning' },
     ],
   },
   {
@@ -227,7 +231,7 @@ export const EDUCATION = [
     institution: 'Dwarkadas J. Sanghvi College of Engineering',
     degree: 'B.Tech in Computer Engineering',
     years: '2025 – 2029',
-    cgpa: '9.45',
+    cgpa: '9.32',
     location: 'Mumbai, India',
   },
 ];

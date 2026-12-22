@@ -11,7 +11,7 @@ This file is a concise, machine-readable overview of Rohit's portfolio. It inclu
 
 **Professional summary:** Full-stack software engineer focused on scalable backend systems, responsive React applications, AI/LLM developer tooling, REST API design, and problem solving. Experienced with the MERN stack, PostgreSQL, Docker, Vercel Serverless, MongoDB Atlas, and remote LaTeX compilation pipelines.
 
-**Education:** Bachelor of Technology (B.Tech.) in Computer Engineering at Dwarkadas J. Sanghvi College of Engineering, Mumbai, India; 2025–2029; CGPA 9.45/10.0.
+**Education:** Bachelor of Technology (B.Tech.) in Computer Engineering at Dwarkadas J. Sanghvi College of Engineering, Mumbai, India; 2025–2029; CGPA 9.32/10.0.
 
 **Core technical proficiencies:**
 

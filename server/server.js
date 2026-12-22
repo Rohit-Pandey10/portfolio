@@ -45,8 +45,11 @@ app.get('/api/health', (req, res) => {
 app.use('/api/cp-stats', statsRoutes);
 app.use('/api/stats', statsRoutes);
 
-// LaTeX compiler proxy with milestone-based MongoDB caching.
-// Recompiles only when totalSolved crosses a multiple of 10 (e.g. 370 -> 380),
+// In-memory L1 cache for warm instances (avoids even a MongoDB round-trip).
+let memoryResumeCache = null;
+
+// LaTeX compiler proxy with 50-question milestone caching (memory + MongoDB).
+// Recompiles only when totalSolved crosses a multiple of 50 (e.g. 350 -> 400),
 // when projectsKey changes (project added/removed/renamed), or when no cache exists.
 app.post('/api/compile-latex', async (req, res, next) => {
   const tex = req.body?.tex;
@@ -56,11 +59,28 @@ app.post('/api/compile-latex', async (req, res, next) => {
 
   const rawSolved = Number(req.body?.totalSolved);
   const totalSolved = Number.isFinite(rawSolved) && rawSolved >= 0 ? Math.floor(rawSolved) : 0;
-  const milestoneSolved = Math.floor(totalSolved / 10) * 10;
+  const milestoneSolved = Math.floor(totalSolved / 50) * 50;
   const projectsKey = typeof req.body?.projectsKey === 'string' ? req.body.projectsKey.slice(0, 500) : 'default';
   const forceRefresh = req.query.refresh === 'true';
 
-  // 1. Check MongoDB cache first (best-effort; never block if DB is down)
+  // 0. Check in-memory L1 cache first (instant on warm serverless/local instances)
+  if (
+    !forceRefresh &&
+    memoryResumeCache?.pdf &&
+    memoryResumeCache.milestoneSolved === milestoneSolved &&
+    memoryResumeCache.projectsKey === projectsKey
+  ) {
+    res.set({
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': 'attachment; filename="Rohit_Pandey_Resume.pdf"',
+      'Cache-Control': 'no-store',
+      'X-Resume-Cache': 'MEMORY-HIT',
+      'X-Resume-Milestone': String(milestoneSolved),
+    });
+    return res.send(memoryResumeCache.pdf);
+  }
+
+  // 1. Check MongoDB L2 cache (best-effort; never block if DB is down)
   let cachedDoc = null;
   try {
     cachedDoc = await ResumeCache.findOne({ key: 'singleton' }).lean();
@@ -79,6 +99,7 @@ app.post('/api/compile-latex', async (req, res, next) => {
       ? cachedDoc.pdf
       : Buffer.from(cachedDoc.pdf.buffer || cachedDoc.pdf);
 
+    memoryResumeCache = { pdf: pdfBuffer, milestoneSolved, projectsKey };
     console.info(`[Resume] Serving cached PDF (milestone=${milestoneSolved}, projectsKey=${projectsKey})`);
     res.set({
       'Content-Type': 'application/pdf',
@@ -127,6 +148,7 @@ app.post('/api/compile-latex', async (req, res, next) => {
     }
 
     const freshPdf = Buffer.from(compilerResponse.data);
+    memoryResumeCache = { pdf: freshPdf, milestoneSolved, projectsKey };
 
     // 3. Persist the new milestone PDF in MongoDB (best-effort)
     try {

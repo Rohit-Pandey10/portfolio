@@ -170,7 +170,7 @@ export default function Hero() {
             animationDelay: '0.18s',
           }}
         >
-          Second-year Computer Engineering student at D. J. Sanghvi College of Engineering (CGPA 9.45).
+          Second-year Computer Engineering student at D. J. Sanghvi College of Engineering (CGPA 9.32).
         </p>
 
         {/* Description — replaces redundant separate About section */}

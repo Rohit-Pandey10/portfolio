@@ -14,7 +14,7 @@ function formatMilestoneSolved(stats, fallback) {
   const raw = readMetric(stats, 'totalSolved', ['problemsSolved', 'totalProblemsSolved'], fallback);
   const numeric = Number(raw);
   if (Number.isFinite(numeric) && numeric >= 0) {
-    return `${Math.floor(numeric / 10) * 10}+`;
+    return `${Math.floor(numeric / 50) * 50}+`;
   }
   return raw;
 }
@@ -66,26 +66,29 @@ Computer Engineering student interested in full-stack web development, backend s
 \\section{Education}
 \\textbf{Dwarkadas J. Sanghvi College of Engineering} \\hfill Mumbai, India \\\\
 Bachelor of Technology (B.Tech.) in Computer Engineering \\hfill 2025 -- 2029 \\\\
-CGPA: 9.45
+CGPA: 9.32
 
 \\section{Projects}
-\\textbf{BrandLoom -- AI Brand Strategy \\& Marketing Platform} \\hfill \\textit{MERN Stack, Tailwind CSS, LLM}\\
-\\textbf{\\href{https://brand-loom.vercel.app}{Live Website}} \\enspace|\\enspace \\textbf{\\href{https://github.com/Rohit-Pandey10/BrandLoom}{GitHub}}
+\\textbf{ClearScope -- Source-Traced Scope Clarity Engine} \\hfill \\textit{React, Express, LLM Guardrails}\\
+\\textbf{\\href{https://clearscope-eight.vercel.app}{Live Website}} \\enspace|\\enspace \\textbf{\\href{https://github.com/Rohit-Pandey10/clearscope}{GitHub}}
 \\begin{itemize}
-    \\item Built an adaptive Socratic brand strategy platform that interviews founders to derive positioning, tone, customer insights, and brand identity before generating brand assets.
-    \\item Architected a dual-LLM pipeline using Groq Llama 3.3 70B as the primary model and Gemini as a fallback, improving resilience against provider outages and rate limits.
-    \\item Implemented MongoDB Atlas with automatic local JSON fallback so the application can gracefully handle database unavailability.
-    \\item Developed a prompt-engineering layer that uses founder responses to personalize generated brand kits instead of producing generic templated output.
-    \\item Shipped a React 18 + Vite + Tailwind CSS frontend with a Node.js/Express backend API within a 24-hour hackathon.
+    \\item Built an AI scoping tool that converts raw client messages into verified requirements, vague-word flags, and missing project details.
+    \\item Enforced verbatim quote verification (\\texttt{source.slice(start, end) === quote}) so unverified LLM claims are rejected before reaching the UI.
+    \\item Added multi-turn reply re-scans with real-time Project Brief updates and exports to follow-up messages, Markdown, and PDF.
 \\end{itemize}
-\\textbf{JakeResume -- ATS LaTeX Resume Platform} \\hfill \\textit{MERN Stack, Tailwind CSS, LaTeX}\\
-\\textbf{\\href{https://jake-resume-builder10.vercel.app}{Live Website}} \\enspace|\\enspace \\textbf{\\href{https://github.com/Rohit-Pandey10/resume_agy}{GitHub}}
+\\textbf{Clinch -- On-Device PDF Workstation (PWA)} \\hfill \\textit{React, TypeScript, WebAssembly, Web Workers}\\
+\\textbf{\\href{https://clinch-file.vercel.app/}{Live Website}} \\enspace|\\enspace \\textbf{\\href{https://github.com/Rohit-Pandey10/Clinch}{GitHub}}
 \\begin{itemize}
-    \\item Developed a full-stack resume platform that converts structured profile data into ATS-friendly LaTeX resumes with automated formatting.
-    \\item Built a client-side reactive LaTeX generator with bullet-level controls and deterministic sanitization of reserved LaTeX characters and macros.
-    \\item Designed a 3-tier compilation architecture supporting an Express proxy, remote pdflatex compilation, client-side \\texttt{.tex} generation, and direct Overleaf dispatch.
-    \\item Implemented an AI ingestion pipeline to sanitize unstructured LLM extraction payloads and normalize nested resume content.
-    \\item Added a real-time 48-line page-budget estimator to prevent multi-page layouts and maintain one-page resume output.
+    \\item Shipped 21 PDF tools (merge, split, compress, OCR, AES-256 protect) running 100\\% client-side in browser RAM with zero cloud uploads.
+    \\item Offloaded heavy processing to WebAssembly (\\texttt{qpdf.wasm}) and Web Workers so the UI remains responsive on large documents.
+    \\item Engineered as an offline-first PWA targeting WCAG 2.1 AA accessibility with automated CI checks and Playwright tests.
+\\end{itemize}
+\\textbf{BrandLoom -- AI Brand Strategy Studio} \\hfill \\textit{MERN Stack, Tailwind CSS, Groq / Gemini}\\
+\\textbf{\\href{https://brand-loom.vercel.app}{Live Website}} \\enspace|\\enspace \\textbf{\\href{https://github.com/Rohit-Pandey10/BrandLoom}{GitHub}} \\enspace|\\enspace \\href{https://hub.xerj.org/contributors/Rohit-Pandey10}{XERJ Corpus Hub}
+\\begin{itemize}
+    \\item Built an adaptive 7-question Socratic brand interviewer and 5-tab studio generating positioning, SVG logos, palettes, and design tokens.
+    \\item Architected a dual-LLM pipeline (Groq Llama 3.3 70B $\\rightarrow$ 8B $\\rightarrow$ Gemini 2.5 Flash failover) to survive rate limits and outages.
+    \\item Selected and indexed as a worked reference implementation with attribution on XERJ Corpus Hub.
 \\end{itemize}
 
 \\section{Competitive Programming}
@@ -100,7 +103,8 @@ CGPA: 9.45
 \\textbf{Languages:} JavaScript, C++, C, Java, Python \\\\
 \\textbf{Frontend:} HTML5, CSS3, Tailwind CSS, React.js, Vite \\\\
 \\textbf{Backend:} Node.js, Express.js, REST APIs, MongoDB, MySQL \\\\
-\\textbf{Tools:} Git, GitHub, Postman, VS Code, Antigravity
+\\textbf{Tools:} Git, GitHub, Postman, VS Code, Antigravity \\\\
+\\textbf{Data \\& ML (Learning):} NumPy, Pandas, Matplotlib, Seaborn
 \\end{document}`;
 
   // Template literals turn each escaped pair into one backslash. Restore

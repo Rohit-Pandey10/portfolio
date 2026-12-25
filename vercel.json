@@ -16,6 +16,14 @@
       "destination": "/server/server.js"
     },
     {
+      "source": "/projects",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projects/(.*)",
+      "destination": "/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/$1"
     }

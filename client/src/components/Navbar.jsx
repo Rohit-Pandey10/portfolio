@@ -7,18 +7,23 @@
 import { useState, useEffect } from 'react';
 import { NAV_LINKS } from '../data/constants';
 
-export default function Navbar() {
+export default function Navbar({ route = '/', onNavigate }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const [activeSection, setActiveSection] = useState(route === '/projects' ? 'projects' : '');
 
   // Add subtle background blur when scrolled and track active section
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
 
+      if (route === '/projects') {
+        setActiveSection('projects');
+        return;
+      }
+
       // Determine which section is currently on screen
-      const sections = NAV_LINKS.map(link => link.href.substring(1));
+      const sections = NAV_LINKS.map((link) => link.href.substring(1));
       let current = '';
       for (const section of sections) {
         const element = document.getElementById(section);
@@ -37,10 +42,28 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll(); // Init on mount
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [route]);
 
-  // Close mobile menu on nav-link click
-  const handleLinkClick = () => setOpen(false);
+  const handleBrandClick = (e) => {
+    setOpen(false);
+    if (route === '/projects' && onNavigate) {
+      e.preventDefault();
+      onNavigate('/');
+    }
+  };
+
+  // Close mobile menu on nav-link click; route home first when on /projects.
+  const handleLinkClick = (e, href) => {
+    setOpen(false);
+    if (route === '/projects' && onNavigate) {
+      e.preventDefault();
+      if (href === '#projects') {
+        onNavigate('/projects');
+      } else {
+        onNavigate(`/${href}`);
+      }
+    }
+  };
 
   return (
     <nav
@@ -69,7 +92,8 @@ export default function Navbar() {
       >
         {/* Logo / wordmark */}
         <a
-          href="#"
+          href={route === '/projects' ? '/' : '#'}
+          onClick={handleBrandClick}
           className="font-display"
           style={{ fontSize: '1.1rem', letterSpacing: '0.05em', textDecoration: 'none', color: 'var(--color-text)' }}
           aria-label="Rohit Pandey — home"
@@ -91,10 +115,17 @@ export default function Navbar() {
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href.substring(1);
+            const targetHref =
+              route === '/projects'
+                ? link.href === '#projects'
+                  ? '/projects'
+                  : `/${link.href}`
+                : link.href;
             return (
               <li key={link.href} className="nav-item-desktop">
                 <a
-                  href={link.href}
+                  href={targetHref}
+                  onClick={(e) => handleLinkClick(e, link.href)}
                   className={isActive ? 'nav-link active' : 'nav-link'}
                 >
                   {link.label}
@@ -141,12 +172,18 @@ export default function Navbar() {
           <ul role="list" style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href.substring(1);
+              const targetHref =
+                route === '/projects'
+                  ? link.href === '#projects'
+                    ? '/projects'
+                    : `/${link.href}`
+                  : link.href;
               return (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={targetHref}
                     className="font-ui"
-                    onClick={handleLinkClick}
+                    onClick={(e) => handleLinkClick(e, link.href)}
                     style={{
                       fontSize: '1.1rem',
                       fontWeight: 500,

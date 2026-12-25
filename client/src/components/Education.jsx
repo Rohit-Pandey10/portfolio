@@ -65,6 +65,21 @@ export default function Education() {
                 {edu.location}
               </span>
             </div>
+
+            {edu.previous && (
+              <p
+                className="font-mono"
+                style={{
+                  fontSize: '0.76rem',
+                  color: 'var(--color-muted)',
+                  marginTop: '1rem',
+                  paddingTop: '0.85rem',
+                  borderTop: '1px solid var(--color-border)',
+                }}
+              >
+                {edu.previous}
+              </p>
+            )}
           </article>
         ))}
       </div>

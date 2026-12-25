@@ -15,7 +15,7 @@ import Education                  from '../components/Education';
 import Footer                     from '../components/Footer';
 import ErrorBoundary              from '../components/ErrorBoundary';
 
-export default function Home() {
+export default function Home({ onNavigate }) {
   // Initialise scroll reveal — re-runs on each render so newly mounted
   // elements (after route changes or data loads) get observed.
   useScrollReveal();
@@ -67,17 +67,17 @@ export default function Home() {
 
   return (
     <>
-      <Navbar />
+      <Navbar route="/" onNavigate={onNavigate} />
       <main id="main-content">
         <Hero />
-        <Projects />
+        <Projects onNavigate={onNavigate} />
         <ErrorBoundary>
           <CompetitiveProgramming />
         </ErrorBoundary>
         <Skills />
         <Education />
       </main>
-      <Footer />
+      <Footer onNavigate={onNavigate} />
     </>
   );
 }

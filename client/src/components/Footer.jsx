@@ -4,7 +4,13 @@
 
 import { LINKS } from '../data/constants';
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
+  const handleHome = (e) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate('/');
+  };
+
   return (
     <footer
       style={{
@@ -18,7 +24,8 @@ export default function Footer() {
     >
       <div className="container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
         <a
-          href="#"
+          href="/"
+          onClick={handleHome}
           className="font-display"
           style={{ fontSize: '1.25rem', letterSpacing: '0.05em', textDecoration: 'none', color: 'var(--color-text)' }}
         >

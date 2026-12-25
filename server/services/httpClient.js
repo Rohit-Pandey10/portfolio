@@ -29,6 +29,8 @@ async function requestWithTimeout(config, options = {}) {
 
   try {
     return await axios({
+      maxContentLength: 10 * 1024 * 1024,
+      maxBodyLength: 256 * 1024,
       ...config,
       signal: controller.signal,
       timeout: timeoutMs,

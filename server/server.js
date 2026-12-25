@@ -17,9 +17,22 @@ const axios = require('axios');
 const connectDB = require('./config/db');
 const statsRoutes = require('./routes/statsRoutes');
 const ResumeCache = require('./models/ResumeCache');
+const {
+  healthLimiter,
+  globalApiLimiter,
+  statsLimiter,
+  statsRefreshLimiter,
+  compileLatexLimiter,
+  compileLatexRefreshLimiter,
+} = require('./middleware/rateLimiters');
 
 const app = express();
 const PORT = process.env.PORT || 5001;
+
+// Trust exactly one proxy hop (Vercel edge proxy) so req.ip reflects the
+// real client IP without trusting arbitrary spoofed X-Forwarded-For entries.
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
 
 // ─── Database ─────────────────────────────────────────────────────────────
 connectDB();
@@ -29,21 +42,25 @@ app.use(
   cors({
     origin: '*', // Allow all origins for this public portfolio API (Vercel preview domains, etc.)
     methods: ['GET', 'POST'],
+    exposedHeaders: ['RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset', 'Retry-After'],
     optionsSuccessStatus: 200,
   })
 );
-app.use(express.json());
+// Rate-limit /api/* before JSON body parsing so flooded requests are rejected cheaply.
+app.use('/api', globalApiLimiter);
+// Explicit body-size cap accommodates valid <=100k-char LaTeX JSON payloads (with escaping) while blocking oversized DoS payloads.
+app.use(express.json({ limit: '150kb' }));
 
 // ─── Routes ───────────────────────────────────────────────────────────────
 
 // Health check — used in smoke tests after each build phase
-app.get('/api/health', (req, res) => {
+app.get('/api/health', healthLimiter, (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// CP stats endpoint
-app.use('/api/cp-stats', statsRoutes);
-app.use('/api/stats', statsRoutes);
+// CP stats endpoint (both aliases share the same rate-limit buckets)
+app.use('/api/cp-stats', statsLimiter, statsRefreshLimiter, statsRoutes);
+app.use('/api/stats', statsLimiter, statsRefreshLimiter, statsRoutes);
 
 // In-memory L1 cache for warm instances (avoids even a MongoDB round-trip).
 let memoryResumeCache = null;
@@ -62,6 +79,8 @@ async function compileLatexToPdf(tex) {
         headers: { 'Content-Type': 'application/json' },
         responseType: 'arraybuffer',
         timeout: 15000,
+        maxContentLength: 5 * 1024 * 1024,
+        maxBodyLength: 256 * 1024,
         validateStatus: () => true,
       }
     );
@@ -85,6 +104,7 @@ async function compileLatexToPdf(tex) {
     params: { text: tex },
     responseType: 'arraybuffer',
     timeout: 15000,
+    maxContentLength: 5 * 1024 * 1024,
     validateStatus: () => true,
   });
 
@@ -103,7 +123,7 @@ async function compileLatexToPdf(tex) {
 // LaTeX compiler proxy with 50-question milestone caching (memory + MongoDB).
 // Recompiles only when totalSolved crosses a multiple of 50 (e.g. 350 -> 400),
 // when projectsKey changes (project added/removed/renamed), or when no cache exists.
-app.post('/api/compile-latex', async (req, res, next) => {
+app.post('/api/compile-latex', compileLatexLimiter, compileLatexRefreshLimiter, async (req, res, next) => {
   const tex = req.body?.tex;
   if (typeof tex !== 'string' || tex.length === 0 || tex.length > 100000) {
     return res.status(400).json({ error: 'A valid LaTeX document is required.' });
@@ -243,6 +263,12 @@ app.use((req, res) => {
 // Global error handler
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
+  if (err?.type === 'entity.too.large' || err?.status === 413) {
+    return res.status(413).json({ success: false, error: 'Request payload too large.' });
+  }
+  if (err instanceof SyntaxError && err?.status === 400 && 'body' in err) {
+    return res.status(400).json({ success: false, error: 'Invalid JSON payload.' });
+  }
   console.error('[Server] Unhandled error:', err.message);
   res.status(500).json({ error: 'Internal server error' });
 });

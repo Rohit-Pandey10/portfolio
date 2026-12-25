@@ -19,6 +19,8 @@ const connectDB = async () => {
   if (!cached.promise) {
     const opts = {
       serverSelectionTimeoutMS: 5000,
+      socketTimeoutMS: 10000,
+      maxPoolSize: 10,
     };
     cached.promise = mongoose.connect(process.env.MONGO_URI, opts).then((mongoose) => {
       console.log(`[DB] MongoDB connected: ${mongoose.connection.host}`);
